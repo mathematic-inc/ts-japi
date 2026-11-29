@@ -13,7 +13,7 @@ describe("Issue 98 - nested relationship recursion performance issues", () => {
       public id: string,
       public name: string,
       public nestedChildren: NestedChild[],
-      public nestedChildren2: NestedChild[],
+      public nestedChildren2: NestedChild2[],
     ) {}
   }
 
@@ -36,32 +36,26 @@ describe("Issue 98 - nested relationship recursion performance issues", () => {
   };
 
   const makeParent = (): Parent => {
-    return {
-      id: randomId(1000),
-      children: Array.from({ length: 1000 }, (__, _i) => makeChild()),
-    };
+    return new Parent(
+      randomId(1000),
+      Array.from({ length: 1000 }, (__, _i) => makeChild()),
+    );
   };
 
   const makeChild = (): Child => {
-    return {
-      id: randomId(10),
-      name: Math.random().toString(),
-      nestedChildren: Array.from({ length: 500 }, (__, _i) => makeNestedChild()),
-      nestedChildren2: Array.from({ length: 500 }, (__, _i) => makeNestedChild2()),
-    };
+    return new Child(
+      randomId(10),
+      Math.random().toString(),
+      Array.from({ length: 500 }, (__, _i) => makeNestedChild()),
+      Array.from({ length: 500 }, (__, _i) => makeNestedChild2()),
+    );
   };
 
   const makeNestedChild = (): NestedChild => {
-    return {
-      id: randomId(10),
-      label: Math.random().toString(),
-    };
+    return new NestedChild(randomId(10), Math.random().toString());
   };
-  const makeNestedChild2 = (): NestedChild => {
-    return {
-      id: randomId(10),
-      label: Math.random().toString(),
-    };
+  const makeNestedChild2 = (): NestedChild2 => {
+    return new NestedChild2(randomId(10), Math.random().toString());
   };
 
   it("should serialise a massively nested object", async () => {
@@ -76,7 +70,7 @@ describe("Issue 98 - nested relationship recursion performance issues", () => {
           NestedChildSerializer,
           { relatedName: "nestedChildren" },
         ),
-        nestedChildren2: new Relator<Child, NestedChild>(
+        nestedChildren2: new Relator<Child, NestedChild2>(
           (child) => Promise.resolve(child.nestedChildren2),
           NestedChild2Serializer,
           { relatedName: "nestedChildren2" },
