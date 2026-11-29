@@ -60,10 +60,7 @@ describe("issue-68 - nested relations not being included", () => {
     new OrganisationMember("b4cb2c41-a944-4578-9d44-c0b58cdb7183", org3),
   ];
 
-  const data: User = {
-    id: "8f8c9e81-130a-47b0-8128-8fa590f0b339",
-    organisationMembers: orgMembers,
-  };
+  const data = new User("8f8c9e81-130a-47b0-8128-8fa590f0b339", orgMembers);
 
   it("should include all nested relations when included", async () => {
     const serialized = await UserSerializer.serialize(data, {

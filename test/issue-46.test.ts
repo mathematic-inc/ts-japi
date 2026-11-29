@@ -1,5 +1,4 @@
 import { Relator, Serializer } from "../src";
-import type Resource from "../src/models/resource.model";
 
 it("Should skip missing relationships", async () => {
   interface User {
@@ -36,6 +35,6 @@ it("Should skip missing relationships", async () => {
   const testDto = { id: "foo", user1: { id: "Alice" } };
   const result = await TestSerializer.serialize(testDto);
 
-  expect((result.data as Resource<Test>)?.relationships).toHaveProperty("user1");
-  expect((result.data as Resource<Test>)?.relationships).not.toHaveProperty("user2");
+  expect(result.data).toHaveProperty("relationships.user1");
+  expect(result.data).not.toHaveProperty("relationships.user2");
 });

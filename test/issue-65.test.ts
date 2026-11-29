@@ -82,7 +82,7 @@ describe("Issue #65 - Polymorphic relator", () => {
     const model: Model = new Model();
     const child1: Child1 = new Child1("1", "child1");
     const child2: Child2 = new Child2("2", "child2");
-    const child3: Child2 = new Child3("3", "child3");
+    const child3: Child3 = new Child3("3", "child3");
 
     model.id = "1";
     model.children = [child1, child2, child3];
